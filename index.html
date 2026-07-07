@@ -3,19 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Recall Health | Patient Journey</title>
+<title>Practice Engine | Patient Journey</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
   :root{
     --orange:#F7941D;
     --orange-deep:#E07E06;
+    --green:#649A74;
+    --green-deep:#4E8560;
+    --green-bright:#72AF83;
+    --green-dark:#3A5C46;
+    --green-light:#F0F5F1;
+    --green-border:#D5DFD7;
+    --navy:#0D1230;
     --gray:#5B5B5B;
-    --charcoal:#3D3D3D;
-    --ink:#2E2E2E;
-    --cream:#FBF9F5;
+    --charcoal:#2D2D2D;
+    --ink:#2D2D2D;
+    --cream:#FBFAF7;
     --line:#E8E1D6;
-    --card-shadow:0 14px 34px rgba(61,61,61,.10), 0 3px 8px rgba(61,61,61,.06);
+    --card-shadow:0 14px 34px rgba(45,45,45,.10), 0 3px 8px rgba(45,45,45,.06);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{
@@ -36,8 +43,10 @@
     border:1px solid var(--line);border-radius:100px;padding:9px 18px;margin-top:4px}
   .hero{padding:30px 60px 8px}
   .hero h1{font-family:'Source Serif 4',Georgia,serif;font-weight:700;font-size:52px;color:var(--charcoal);line-height:1.05}
-  .hero h1 em{font-style:normal;color:var(--orange)}
-  .hero .rule{width:88px;height:5px;background:linear-gradient(90deg,var(--orange),var(--orange-deep));border-radius:4px;margin:20px 0 16px}
+  .hero h1 em{font-style:normal;color:var(--green-deep)}
+  .hero .rule{width:88px;height:5px;background:linear-gradient(90deg,var(--green-bright),var(--green-deep));border-radius:4px;margin:20px 0 16px}
+  .logo-img{height:56px;display:block}
+  .logo-img.sm{height:36px}
   .hero p{max-width:760px;font-size:15.5px;font-weight:300;color:var(--gray);line-height:1.65}
 
   /* ---------- Legend ---------- */
@@ -45,7 +54,7 @@
   .lg{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:500;color:var(--gray);
     background:#FCFAF6;border:1px solid var(--line);border-radius:100px;padding:8px 16px}
   .sw{width:15px;height:15px;border-radius:5px}
-  .sw.recall{background:linear-gradient(135deg,var(--orange),var(--orange-deep))}
+  .sw.recall{background:linear-gradient(135deg,var(--green-bright),var(--green-deep))}
   .sw.tp{background:var(--charcoal);outline:2px dashed #A7A29B;outline-offset:2px;border-radius:4px;width:13px;height:13px;margin:2px}
   .lg svg{width:15px;height:15px;stroke-width:2.2}
   .lg .flow-line{width:26px;height:0;border-top:3px solid var(--orange);border-radius:2px}
@@ -57,21 +66,21 @@
 
   .stage{position:relative;background:#fff;border:1px solid #F0E9DD;border-radius:20px;box-shadow:var(--card-shadow);padding:24px 26px 24px;flex:1}
   .stage::before{content:"";position:absolute;top:0;left:24px;right:24px;height:4px;border-radius:0 0 6px 6px;
-    background:linear-gradient(90deg,var(--orange),var(--orange-deep))}
+    background:linear-gradient(90deg,var(--green-bright),var(--green-deep))}
   .stage.dark{background:linear-gradient(150deg,#474747,var(--charcoal) 60%,#333);border:1px dashed #8B8B8B;color:#fff}
   .stage.dark::before{background:linear-gradient(90deg,#7C7C7C,#5B5B5B)}
 
   .kicker{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-  .num{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--orange-deep));
+  .num{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--green-bright),var(--green-deep));
     color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;
-    box-shadow:0 4px 10px rgba(247,148,29,.4)}
+    box-shadow:0 4px 10px rgba(100,154,116,.4)}
   .dark .num{background:#5B5B5B;box-shadow:0 4px 10px rgba(0,0,0,.35)}
-  .kicker .k-label{font-size:10.5px;font-weight:700;letter-spacing:2.2px;color:var(--orange-deep);text-transform:uppercase}
+  .kicker .k-label{font-size:10.5px;font-weight:700;letter-spacing:2.2px;color:var(--green-deep);text-transform:uppercase}
   .dark .kicker .k-label{color:#C9C9C9}
 
   .stage-head{display:flex;align-items:center;gap:14px}
   .tile{width:50px;height:50px;min-width:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(135deg,var(--orange),var(--orange-deep));box-shadow:0 6px 14px rgba(247,148,29,.35)}
+    background:linear-gradient(135deg,var(--green-bright),var(--green-deep));box-shadow:0 6px 14px rgba(100,154,116,.35)}
   .tile svg{width:26px;height:26px;stroke:#fff;stroke-width:2}
   .dark .tile{background:linear-gradient(135deg,#6E6E6E,#525252);box-shadow:0 6px 14px rgba(0,0,0,.3)}
   .stage h3{font-family:'Source Serif 4',Georgia,serif;font-size:21px;font-weight:700;color:var(--charcoal);line-height:1.15}
@@ -81,15 +90,15 @@
 
   .badge{position:absolute;top:-11px;right:20px;font-size:9.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
     padding:5px 12px;border-radius:100px;box-shadow:0 4px 10px rgba(61,61,61,.15)}
-  .badge.recall{background:linear-gradient(90deg,var(--orange),var(--orange-deep));color:#fff}
+  .badge.recall{background:linear-gradient(90deg,var(--green-bright),var(--green-deep));color:#fff}
   .badge.tp{background:var(--charcoal);color:#E6E6E6;border:1px dashed #9A9A9A}
 
   /* Discovery channels */
   .channels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:18px}
-  .chan{background:#FCF8F1;border:1px solid #F1E6D2;border-radius:14px;padding:14px 12px;text-align:center;transition:.2s}
-  .chan .ci{width:36px;height:36px;margin:0 auto 8px;border-radius:10px;background:#fff;border:1px solid #F1E6D2;
+  .chan{background:var(--green-light);border:1px solid var(--green-border);border-radius:14px;padding:14px 12px;text-align:center;transition:.2s}
+  .chan .ci{width:36px;height:36px;margin:0 auto 8px;border-radius:10px;background:#fff;border:1px solid var(--green-border);
     display:flex;align-items:center;justify-content:center}
-  .chan .ci svg{width:19px;height:19px;stroke:var(--orange-deep);stroke-width:2.1}
+  .chan .ci svg{width:19px;height:19px;stroke:var(--green-deep);stroke-width:2.1}
   .chan b{display:block;font-size:12.5px;font-weight:500;color:var(--charcoal)}
   .chan span{font-size:10.5px;color:var(--gray);font-weight:300}
 
@@ -133,14 +142,14 @@
   .link-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
     width:40px;height:40px;border-radius:50%;background:var(--charcoal);display:flex;align-items:center;justify-content:center;
     box-shadow:0 6px 14px rgba(61,61,61,.35);border:3px solid #fff}
-  .link-badge svg{width:18px;height:18px;stroke:#F7941D;stroke-width:2.2}
+  .link-badge svg{width:18px;height:18px;stroke:#8FC49E;stroke-width:2.2}
   .compound-cap{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);z-index:3;
     background:#fff;border:1px solid var(--line);border-radius:100px;padding:4px 13px;
     font-size:9.5px;font-weight:700;letter-spacing:1.8px;color:var(--gray);text-transform:uppercase;white-space:nowrap}
 
   /* feature chips inside cards */
   .feat{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-  .feat span{font-size:11px;font-weight:500;color:var(--charcoal);background:#FCF8F1;border:1px solid #F1E6D2;
+  .feat span{font-size:11px;font-weight:500;color:var(--charcoal);background:var(--green-light);border:1px solid var(--green-border);
     border-radius:100px;padding:5px 12px}
   .dark .feat span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#E8E8E8}
 
@@ -156,9 +165,9 @@
   .tp-sync em{font-style:normal;font-size:9px;font-weight:700;letter-spacing:1.4px;color:#8D8D8D;text-transform:uppercase}
 
   /* engagement loop note */
-  .loop-note{display:flex;align-items:center;gap:10px;margin-top:16px;background:rgba(247,148,29,.09);
-    border:1px dashed rgba(224,126,6,.5);border-radius:12px;padding:10px 14px;font-size:12px;color:#9A5F07;font-weight:500}
-  .loop-note svg{width:16px;height:16px;stroke:var(--orange-deep);stroke-width:2.2;min-width:16px}
+  .loop-note{display:flex;align-items:center;gap:10px;margin-top:16px;background:rgba(100,154,116,.10);
+    border:1px dashed rgba(78,133,96,.5);border-radius:12px;padding:10px 14px;font-size:12px;color:var(--green-dark);font-weight:500}
+  .loop-note svg{width:16px;height:16px;stroke:var(--green-deep);stroke-width:2.2;min-width:16px}
 
   /* comms band */
   .comms{margin:44px 0 0;background:linear-gradient(150deg,#484848,var(--charcoal) 55%,#323232);padding:38px 60px 42px;position:relative;overflow:hidden}
@@ -218,18 +227,18 @@
 <div class="canvas">
 
   <header>
-    <div class="wordmark"><span class="r">Recall</span> <span class="h">Health</span></div>
+    <img class="logo-img" src="https://practiceengine.com/wp-content/uploads/2026/07/pe-logo.png" alt="Practice Engine">
     <div class="doc-tag">Patient Journey Map</div>
   </header>
 
   <div class="hero">
     <h1>The Patient Journey, <em>Connected.</em></h1>
     <div class="rule"></div>
-    <p>From the first moment a patient discovers your practice to every visit that follows, Recall Health orchestrates scheduling, intake, payment, and engagement, syncing seamlessly with the systems your practice already runs on.</p>
+    <p>From the first moment a patient discovers your practice to every visit that follows, Practice Engine orchestrates scheduling, intake, payment, and engagement, syncing seamlessly with the systems your practice already runs on.</p>
   </div>
 
   <div class="legend">
-    <div class="lg"><span class="sw recall"></span>Recall Health product</div>
+    <div class="lg"><span class="sw recall"></span>Practice Engine product</div>
     <div class="lg"><span class="sw tp"></span>Third-party system</div>
     <div class="lg"><span class="flow-line"></span>Patient flow</div>
     <div class="lg"><span class="sync-line"></span>Data sync</div>
@@ -242,7 +251,7 @@
     <!-- ============ BAND 1 : Discovery → Scheduler ============ -->
     <div class="band">
       <div class="stage" style="flex:1.5">
-        <span class="badge recall">Recall Health</span>
+        <span class="badge recall">Practice Engine</span>
         <div class="kicker"><div class="num">1</div><span class="k-label">Stage One</span></div>
         <div class="stage-head">
           <div class="tile"><svg><use href="#i-globe"/></svg></div>
@@ -258,7 +267,7 @@
       <div class="conn" style="min-width:90px"><div class="track"></div><span class="conn-label">Book Now</span></div>
 
       <div class="stage" style="flex:1;max-width:390px">
-        <span class="badge recall">Recall Health</span>
+        <span class="badge recall">Practice Engine</span>
         <div class="kicker"><div class="num">2</div><span class="k-label">Stage Two</span></div>
         <div class="stage-head">
           <div class="tile"><svg><use href="#i-cal"/></svg></div>
@@ -325,7 +334,7 @@
         </div>
         <div class="link-badge"><svg><use href="#i-link"/></svg></div>
         <div class="stage right">
-          <span class="badge recall">Recall Health</span>
+          <span class="badge recall">Practice Engine</span>
           <div class="kicker"><div class="num" style="visibility:hidden">3</div><span class="k-label">&amp; Pay My Doc</span></div>
           <div class="stage-head">
             <div class="tile"><svg><use href="#i-card"/></svg></div>
@@ -356,8 +365,8 @@
 
     <!-- ============ BAND 3 : Portal → Ongoing Engagement ============ -->
     <div class="band">
-      <div class="stage" style="flex:1;max-width:400px">
-        <span class="badge recall">Recall Health</span>
+      <div class="stage dark" style="flex:1;max-width:400px">
+        <span class="badge tp">Third-Party</span>
         <div class="kicker"><div class="num">5</div><span class="k-label">Stage Five</span></div>
         <div class="stage-head">
           <div class="tile"><svg><use href="#i-portal"/></svg></div>
@@ -369,7 +378,7 @@
       <div class="conn" style="min-width:90px"><div class="track"></div><span class="conn-label">Stay Engaged</span></div>
 
       <div class="stage" style="flex:1.5">
-        <span class="badge recall">Recall Health</span>
+        <span class="badge recall">Practice Engine</span>
         <div class="kicker"><div class="num">6</div><span class="k-label">Stage Six</span></div>
         <div class="stage-head">
           <div class="tile"><svg><use href="#i-target"/></svg></div>
@@ -398,10 +407,57 @@
     <!-- ============ BAND 4 : Ongoing Engagement ============ -->
     <div class="band">
       <div class="stage" style="flex:1">
-        <span class="badge recall">Recall Health</span>
+        <span class="badge recall">Practice Engine</span>
         <div class="kicker"><div class="num"><svg style="width:15px;height:15px;stroke:#fff;stroke-width:2.4"><use href="#i-loop"/></svg></div><span class="k-label">Always On</span></div>
         <div class="stage-head">
           <div class="tile"><svg><use href="#i-heart"/></svg></div>
           <div><h3>Ongoing Engagement</h3><div class="sub">Every touchpoint keeps patients connected, closing the loop to scheduling</div></div>
         </div>
-        <div class="feat"><spa
+        <div class="feat"><span>Review requests</span><span>Health education</span><span>Rebooking nudges</span></div>
+        <div class="loop-note"><svg><use href="#i-loop"/></svg>Re-engagement flows loop patients straight back to the Online Scheduler, so the journey never goes cold.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ COMMS BAND ============ -->
+  <div class="comms">
+    <h2>Email &amp; text, <em>every step of the way</em></h2>
+    <p>Practice Engine automates the conversations that keep patients moving through the journey, delivered by email and SMS, branded to your practice.</p>
+    <div class="comm-grid">
+      <div class="comm">
+        <div class="ic"><svg><use href="#i-check"/></svg></div>
+        <b>Confirmations</b><span>Instant booking confirmation the moment an appointment is made.</span>
+        <div class="ch"><i>Email</i><i>Text</i></div>
+      </div>
+      <div class="comm">
+        <div class="ic"><svg><use href="#i-bell"/></svg></div>
+        <b>Reminders</b><span>Smart appointment reminders that cut no-shows dramatically.</span>
+        <div class="ch"><i>Email</i><i>Text</i></div>
+      </div>
+      <div class="comm">
+        <div class="ic"><svg><use href="#i-doc"/></svg></div>
+        <b>Intake Requests</b><span>Secure links to complete forms before the patient arrives.</span>
+        <div class="ch"><i>Email</i><i>Text</i></div>
+      </div>
+      <div class="comm">
+        <div class="ic"><svg><use href="#i-dollar"/></svg></div>
+        <b>Payment Notices</b><span>Balance alerts, payment links, and instant receipts.</span>
+        <div class="ch"><i>Email</i><i>Text</i></div>
+      </div>
+      <div class="comm">
+        <div class="ic"><svg><use href="#i-heart"/></svg></div>
+        <b>Follow-ups</b><span>Post-visit check-ins, recall reminders, and review requests.</span>
+        <div class="ch"><i>Email</i><i>Text</i></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <img class="logo-img sm" src="https://practiceengine.com/wp-content/uploads/2026/07/pe-logo.png" alt="Practice Engine">
+    <span>The patient engagement platform · practiceengine.com</span>
+  </footer>
+
+</div>
+</body>
+</html>
